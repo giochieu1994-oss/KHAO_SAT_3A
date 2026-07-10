@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Số Hóa Tâm Lý Học Đường 3A</title>
+    <!-- Tailwind CSS để giao diện hiện đại, tối giản -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Lucide Icons cho biểu tượng đẹp mắt -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); background-color: #93c5fd; }
+            50% { transform: scale(1.4); background-color: #3b82f6; }
+        }
+        .breathing-circle {
+            animation: breathe 8s infinite ease-in-out;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+
+    <div class="max-w-5xl w-full mx-auto p-4 md:p-6 flex-grow">
+        <!-- Header -->
+        <header class="text-center mb-8 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Hệ thống chuyển đổi số học đường</span>
+            <h1 class="text-2xl md:text-3xl font-extrabold text-blue-900 mt-2">Mô Hình Quản Lý Sức Khỏe Tâm Thần 3A</h1>
+            <p class="text-slate-500 text-sm md:text-base mt-1">Assessment (Đánh giá) • Action (Can thiệp đa kênh) • Alliance (Phối hợp giáo dục)</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="flex border-b border-slate-200 mb-6 bg-white p-2 rounded-xl shadow-sm">
+            <button onclick="switchTab('tab-assessment')" id="btn-tab-assessment" class="tab-btn flex-1 py-3 px-4 text-center font-semibold text-sm rounded-lg transition-all flex items-center justify-center gap-2 bg-blue-50 text-blue-700">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                <span>1. ASSESSMENT (Đánh giá)</span>
+            </button>
+            <button onclick="switchTab('tab-action')" id="btn-tab-action" class="tab-btn flex-1 py-3 px-4 text-center font-semibold text-sm rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+                <span>2. ACTION (Can thiệp đa kênh)</span>
+            </button>
+            <button onclick="switchTab('tab-alliance')" id="btn-tab-alliance" class="tab-btn flex-1 py-3 px-4 text-center font-semibold text-sm rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span>3. ALLIANCE (Phối hợp)</span>
+            </button>
+        </div>
+
+        <!-- MAIN CONTENTS -->
+        <main class="space-y-6">
+
+            <!-- TAB 1: ASSESSMENT -->
+            <section id="tab-assessment" class="tab-content block bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-start gap-3 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl mb-6">
+                    <i data-lucide="alert-circle" class="text-amber-600 w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h3 class="font-bold text-amber-900 text-sm">Giai đoạn 1: Sàng lọc & Nhận diện nguy cơ</h3>
+                        <p class="text-amber-800 text-xs mt-1">Học sinh trả lời khảo sát nhanh. Thuật toán thông minh sẽ tự động phân loại mức độ nguy cơ tâm lý và đề xuất luồng hỗ trợ thích hợp ở bước tiếp theo.</p>
+                    </div>
+                </div>
+
+                <form id="assessmentForm" onsubmit="handleAssessment(event)" class="space-y-6">
+                    <!-- Câu hỏi 1 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <label class="block font-bold text-slate-800 mb-3 text-sm md:text-base">1. Trong 2 tuần gần đây, em cảm thấy áp lực học tập và thi cử của mình ở mức độ nào?</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q1" value="0" class="sr-only" required>
+                                <span>Bình thường</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q1" value="1" class="sr-only">
+                                <span>Hơi căng thẳng</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q1" value="2" class="sr-only">
+                                <span>Rất mệt mỏi</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q1" value="3" class="sr-only">
+                                <span>Bị khủng hoảng</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Câu hỏi 2 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <label class="block font-bold text-slate-800 mb-3 text-sm md:text-base">2. Tần suất xuất hiện các vấn đề giấc ngủ (khó ngủ, mất ngủ, thức giấc nửa đêm) của em?</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q2" value="0" class="sr-only" required>
+                                <span>Không có</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q2" value="1" class="sr-only">
+                                <span>Thỉnh thoảng (1-2 lần)</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q2" value="2" class="sr-only">
+                                <span>Thường xuyên</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q2" value="3" class="sr-only">
+                                <span>Mất ngủ liên tục</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Câu hỏi 3 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <label class="block font-bold text-slate-800 mb-3 text-sm md:text-base">3. Em có cảm giác cô đơn, không ai chia sẻ hoặc có suy nghĩ tiêu cực tự hại không?</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q3" value="0" class="sr-only" required>
+                                <span>Hoàn toàn không</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q3" value="1" class="sr-only">
+                                <span>Hiếm khi xảy ra</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q3" value="2" class="sr-only">
+                                <span>Rất thường xuyên</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-3 border rounded-lg cursor-pointer bg-white hover:bg-slate-100 transition-all text-center text-sm">
+                                <input type="radio" name="q3" value="3" class="sr-only">
+                                <span>Ám ảnh liên tục</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="check-square" class="w-5 h-5"></i>
+                        <span>Nộp bài & Phân tích thuật toán</span>
+                    </button>
+                </form>
+
+                <!-- Kết quả (Ẩn mặc định) -->
+                <div id="assessmentResult" class="mt-8 p-6 rounded-xl border-2 border-dashed border-slate-200 hidden transition-all">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div>
+                            <p class="text-sm text-slate-500 font-semibold">KẾT QUẢ ĐÁNH GIÁ CHỈ SỐ:</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-2xl font-bold text-slate-800">Tổng điểm: <span id="scoreVal">0</span>/9</span>
+                                <span id="flagBadge" class="text-xs font-bold px-3 py-1 rounded-full text-white bg-slate-400">Green Flag</span>
+                            </div>
+                            <p id="analysisDesc" class="text-sm text-slate-600 mt-2 max-w-xl">Hệ thống đang phân tích chỉ số của bạn...</p>
+                        </div>
+                        <button onclick="goToTabAction()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-5 rounded-lg text-sm transition-all shadow-sm flex items-center gap-2 flex-shrink-0 cursor-pointer">
+                            <span>Sang Tab Action can thiệp</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: ACTION (CAN THIỆP ĐA KÊNH) -->
+            <section id="tab-action" class="tab-content hidden space-y-6">
+                <!-- Banner Phân Luồng Khuyên Dùng -->
+                <div id="flowBanner" class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl">
+                    <div class="flex gap-3">
+                        <i data-lucide="info" class="text-blue-600 w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h3 class="font-bold text-blue-900 text-sm">Hệ thống phân luồng can thiệp đa kênh (Action)</h3>
+                            <p id="flowBannerDesc" class="text-blue-800 text-xs mt-1">Học sinh tự do lựa chọn kênh hỗ trợ mong muốn. Thực hiện trắc nghiệm ở Tab 1 để hệ thống làm nổi bật kênh khuyên dùng phù hợp nhất với trạng thái của bạn.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- KÊNH 1: THƯ VIỆN SỐ & TẬP THỞ -->
+                    <div id="card-self" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-green-100 p-3 rounded-xl text-green-600">
+                                    <i data-lucide="book-open" class="w-6 h-6"></i>
+                                </div>
+                                <span id="badge-self" class="text-xs font-semibold px-2 py-1 rounded bg-slate-100 text-slate-600 uppercase tracking-wider">Kênh 1: Tự phục vụ</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-slate-800 mb-2">Thư Viện Số & Thiền Thở</h3>
+                            <p class="text-slate-500 text-sm mb-4 leading-relaxed">Cung cấp bộ tài liệu kỹ năng tự chữa lành, sách hạt giống tâm hồn và bài thiền thở điều hòa nhịp tim tức thì giúp ổn định cảm xúc căng thẳng.</p>
+                            
+                            <!-- Máy tập thở tương tác -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center mb-4">
+                                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Máy tập thở điều hòa nhịp tim</p>
+                                <div class="flex items-center justify-center h-28">
+                                    <div id="breatheBall" class="w-16 h-16 rounded-full flex items-center justify-center text-xs text-white font-bold transition-all shadow-md breathing-circle">
+                                        Thư thái
+                                    </div>
+                                </div>
+                                <p id="breatheText" class="text-xs text-slate-500 font-semibold mt-2">Nhìn chuyển động hình tròn: Hít sâu khi phình to, thở ra khi thu nhỏ.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <button onclick="window.open('https://drive.google.com', '_blank')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-4 rounded-lg text-sm text-center block transition-all">
+                                Xem tài liệu chữa lành (Drive)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KÊNH 2: CHATBOT AI "AN AN" -->
+                    <div id="card-chat" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-amber-100 p-3 rounded-xl text-amber-600">
+                                    <i data-lucide="bot" class="w-6 h-6"></i>
+                                </div>
+                                <span id="badge-chat" class="text-xs font-semibold px-2 py-1 rounded bg-slate-100 text-slate-600 uppercase tracking-wider">Kênh 2: Trực tuyến</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-slate-800 mb-2">Trò Chuyện Ẩn Danh (AI)</h3>
+                            <p class="text-slate-500 text-sm mb-4 leading-relaxed">Học sinh hoàn toàn bảo mật danh tính. Trợ lý AI "An An" túc trực 24/7 để lắng nghe, gỡ rối căng thẳng và đưa ra lời khuyên khoa học.</p>
+                            
+                            <!-- Khung chat ảo tích hợp bên trong -->
+                            <div class="border border-slate-100 rounded-xl overflow-hidden shadow-inner bg-slate-50 h-52 flex flex-col">
+                                <!-- Khung tin nhắn -->
+                                <div id="chatMessages" class="p-3 flex-grow overflow-y-auto space-y-2 text-xs">
+                                    <div class="flex items-start gap-2">
+                                        <div class="bg-blue-600 text-white rounded-lg p-2 max-w-[80%] shadow-sm">
+                                            Chào bạn! Mình là trợ lý tư vấn An An. Hãy chia sẻ bất cứ điều gì đang làm bạn mệt mỏi nhé. 💙
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Khu vực nhập tin nhắn -->
+                                <form id="chatForm" onsubmit="sendMessage(event)" class="border-t border-slate-200 p-2 bg-white flex gap-2">
+                                    <input type="text" id="userInput" placeholder="Nhập tâm sự của bạn..." class="flex-grow text-xs px-2.5 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-blue-500">
+                                    <button type="submit" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 transition-all text-xs font-bold cursor-pointer">Gửi</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KÊNH 3: ĐẶT LỊCH HẸN TRỰC TIẾP -->
+                    <div id="card-offline" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-red-100 p-3 rounded-xl text-red-600">
+                                    <i data-lucide="calendar" class="w-6 h-6"></i>
+                                </div>
+                                <span id="badge-offline" class="text-xs font-semibold px-2 py-1 rounded bg-slate-100 text-slate-600 uppercase tracking-wider">Kênh 3: Gặp trực tiếp</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-slate-800 mb-2">Đặt Lịch Hẹn Chuyên Gia</h3>
+                            <p class="text-slate-500 text-sm mb-4 leading-relaxed">Kết nối trực tiếp lịch trống với phòng tư vấn tâm lý trường. Cho phép đặt lịch bảo mật dưới dạng mật danh, hỗ trợ tạo phiếu hẹn tiện lợi.</p>
+                            
+                            <!-- Bảng Đặt lịch hẹn giả lập siêu việt -->
+                            <div id="bookingBox" class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-2">
+                                <p class="font-bold text-slate-700 text-center uppercase tracking-wide">Đặt Lịch Hẹn Hỗ Trợ 3A</p>
+                                
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-1">CHỌN NGÀY HẸN:</label>
+                                    <input type="date" id="bookingDate" class="w-full p-1.5 bg-white border border-slate-200 rounded-md outline-none">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-1">CHỌN GIỜ HẸN:</label>
+                                    <select id="bookingTime" class="w-full p-1.5 bg-white border border-slate-200 rounded-md outline-none">
+                                        <option value="08:00">08:00 - 09:00 (Sáng)</option>
+                                        <option value="10:00">10:00 - 11:00 (Sáng)</option>
+                                        <option value="14:00">14:00 - 15:00 (Chiều)</option>
+                                        <option value="16:00">16:00 - 17:00 (Chiều)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-1">BIỆT DANH BẢO MẬT (ẨN DANH):</label>
+                                    <input type="text" id="bookingAlias" placeholder="Ví dụ: Học sinh ẩn danh #102" class="w-full p-1.5 bg-white border border-slate-200 rounded-md outline-none">
+                                </div>
+
+                                <button onclick="confirmBooking()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-lg text-xs tracking-wider uppercase shadow-sm transition-all cursor-pointer">
+                                    Xác nhận lịch hẹn
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Phiếu hẹn xuất hiện sau khi đăng ký (Ẩn mặc định) -->
+                <div id="ticketResult" class="bg-white p-6 rounded-2xl border-2 border-dashed border-red-200 max-w-md mx-auto hidden transition-all">
+                    <div class="text-center border-b border-slate-100 pb-4 mb-4">
+                        <span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Phiếu cuộc hẹn tâm lý 3A</span>
+                        <p class="text-slate-400 text-[10px] mt-1">Đồng bộ tự động hệ thống Google Calendar</p>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between"><span class="text-slate-500">Người hẹn:</span><span id="ticketAlias" class="font-bold text-slate-800">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Thời gian hẹn:</span><span id="ticketTime" class="font-bold text-slate-800">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Địa điểm gặp:</span><span class="font-bold text-blue-700">Phòng Tâm lý Học đường (Tầng 2)</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Trạng thái:</span><span class="font-bold text-green-600 flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i> Đã duyệt tự động</span></div>
+                    </div>
+                    <div class="flex flex-col items-center justify-center mt-6 pt-4 border-t border-slate-100">
+                        <!-- Tạo biểu trưng mã QR bằng SVG sạch -->
+                        <div class="w-24 h-24 bg-slate-100 border border-slate-200 rounded-lg flex items-center justify-center overflow-hidden">
+                            <svg class="w-20 h-20 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3z" />
+                                <path d="M15 15h3v3h-3zM18 18h3v3h-3zM15 18h3v3h-3z" />
+                            </svg>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-2">Quét mã QR tại cửa phòng để vào phòng bảo mật</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: ALLIANCE (PHỐI HỢP LIÊN MINH) -->
+            <section id="tab-alliance" class="tab-content hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-start gap-3 bg-purple-50 border-l-4 border-purple-500 p-4 rounded-r-xl mb-6">
+                    <i data-lucide="heart" class="text-purple-600 w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h3 class="font-bold text-purple-900 text-sm">Giai đoạn 3: Thiết lập liên minh đồng hành hỗ trợ (Alliance)</h3>
+                        <p class="text-purple-800 text-xs mt-1">Cơ chế phối hợp bảo mật giữa nhà trường, gia đình và bạn bè dựa trên mức độ nguy cơ đã được xác định ở Tab 1.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Phía gia đình -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-purple-700 mb-3 font-bold text-base">
+                                <i data-lucide="home" class="w-5 h-5"></i>
+                                <span>Khuyến nghị dành cho Cha mẹ</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <p class="text-xs font-bold text-slate-400 mb-1 uppercase tracking-wide">Nội dung gửi khuyên dùng:</p>
+                                <p id="parentLetter" class="text-sm text-slate-700 italic">Mời làm trắc nghiệm ở Tab 1 trước để nhận được thư khuyên dùng phù hợp gửi bố mẹ...</p>
+                            </div>
+                        </div>
+                        <button onclick="copyText('parentLetter')" class="mt-4 w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Sao chép thư hỗ trợ gửi cha mẹ</span>
+                        </button>
+                    </div>
+
+                    <!-- Phía giáo viên chủ nhiệm -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-blue-700 mb-3 font-bold text-base">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                                <span>Khuyến nghị dành cho Thầy cô</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <p class="text-xs font-bold text-slate-400 mb-1 uppercase tracking-wide">Nội dung gửi khuyên dùng:</p>
+                                <p id="teacherLetter" class="text-sm text-slate-700 italic">Mời làm trắc nghiệm ở Tab 1 trước để nhận được văn bản khuyến nghị chuyên môn gửi thầy cô giáo viên chủ nhiệm...</p>
+                            </div>
+                        </div>
+                        <button onclick="copyText('teacherLetter')" class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Sao chép văn bản gửi giáo viên</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 text-slate-400 text-xs space-y-1">
+            <p>© 2026 Hệ Thống Số Hóa Tâm Lý Học Đường 3A. Bảo vệ sức khỏe tinh thần thế hệ tương lai.</p>
+            <p>Mô hình demo trực quan bảo mật cao.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Khởi động các icon Lucide
+        lucide.createIcons();
+
+        // Tự động set ngày đặt lịch mặc định là hôm nay
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bookingDate').value = today;
+
+        // Quản lý chuyển đổi các Tab
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 py-3 px-4 text-center font-semibold text-sm rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-2";
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = "tab-btn flex-1 py-3 px-4 text-center font-semibold text-sm rounded-lg transition-all flex items-center justify-center gap-2 bg-blue-50 text-blue-700";
+        }
+
+        function goToTabAction() {
+            switchTab('tab-action');
+        }
+
+        // Tích hợp chọn các ô trắc nghiệm có hiệu ứng trực quan
+        document.querySelectorAll('.options label').forEach(label => {
+            label.addEventListener('click', function() {
+                const siblingLabels = this.parentNode.querySelectorAll('label');
+                siblingLabels.forEach(lbl => lbl.classList.remove('bg-blue-600', 'text-white'));
+                siblingLabels.forEach(lbl => lbl.classList.add('bg-white', 'text-slate-800'));
+                this.classList.remove('bg-white', 'text-slate-800');
+                this.classList.add('bg-blue-600', 'text-white');
+            });
+        });
+
+        // Xử lý nộp trắc nghiệm tính điểm tự động
+        let globalFlag = "Green";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxRhsfmRdDFyd6o3mZJg7K2y2XqKDSNAynFG_cu6HmNX-QE6qJpaaOAlkiq-pgD7FdS/exec";
+        function handleAssessment(event) {
+            event.preventDefault();
+            
+            const q1 = parseInt(document.querySelector('input[name="q1"]:checked').value);
+            const q2 = parseInt(document.querySelector('input[name="q2"]:checked').value);
+            const q3 = parseInt(document.querySelector('input[name="q3"]:checked').value);
+            const totalScore = q1 + q2 + q3;
+
+            let flagText = "Green Flag";
+            let flagClass = "bg-green-500 text-white";
+            let desc = "";
+            let flowBannerDesc = "";
+
+            // Khuyên dùng Alliance mặc định
+            let parentTxt = "";
+            let teacherTxt = "";
+
+            if (totalScore >= 7) {
+                globalFlag = "Red";
+                flagText = "Cờ Đỏ (Nguy cơ Cao)";
+                flagClass = "bg-red-500 text-white";
+                desc = "⚠️ Điểm số cảnh báo khẩn cấp. Trạng thái tâm lý của bạn đang ở ngưỡng quá tải trầm trọng. Hãy bấm chuyển sang Tab 2 ngay lập tức và lựa chọn kênh 'Đặt lịch hẹn gặp trực tiếp' để phòng tâm lý có phương án bảo mật hỗ trợ khẩn cấp.";
+                flowBannerDesc = "🚨 CẢNH BÁO: Hệ thống khuyên dùng khẩn cấp kênh đặt lịch gặp trực tiếp chuyên gia tâm lý học đường (Kênh 3) để được trợ giúp an toàn nhất.";
+                
+                parentTxt = "Kính gửi phụ huynh học sinh, thông qua sàng lọc tự động của hệ thống số 3A ghi nhận em có những biểu hiện căng thẳng mệt mỏi cao. Nhà trường kính đề nghị gia đình tăng cường đồng hành, trò chuyện ấm áp, tuyệt đối tránh tạo áp lực thành tích học tập và không bàn tán lớn tiếng chuyện điểm số của trẻ trong gia đình vào thời điểm này.";
+                teacherTxt = "Văn bản gửi GVCN: Học sinh ghi nhận chỉ số cờ đỏ (áp lực cấp độ cao). Kính đề nghị giáo viên lưu ý tạo điều kiện tinh thần thoải mái trong giờ học, tuyệt đối tránh phê bình trẻ trước tập thể lớp và phối hợp khéo léo để hỗ trợ trẻ tham gia các hoạt động kết nối thoải mái.";
+
+            } else if (totalScore >= 4) {
+                globalFlag = "Yellow";
+                flagText = "Cờ Vàng (Nguy cơ Vừa)";
+                flagClass = "bg-yellow-500 text-slate-900";
+                desc = "⚡ Tâm lý của bạn có những dấu hiệu suy sụp tạm thời hoặc chịu áp lực học tập dồn nén. Bạn nên chuyển qua Tab 2, trò chuyện ẩn danh với Trợ lý AI 'An An' (Kênh 2) để giãi bày tâm sự và giải tỏa áp lực nhanh.";
+                flowBannerDesc = "💡 GỢI Ý: Hệ thống khuyên dùng Kênh 2 - Nhắn tin bảo mật ẩn danh với trợ lý tâm lý ảo.";
+                
+                parentTxt = "Gửi cha mẹ, kết quả sàng lọc ghi nhận con đang có biểu hiện căng thẳng do áp lực học kỳ. Phụ huynh nên dành thời gian lắng nghe tâm tư của con nhiều hơn, cùng con tham gia các hoạt động giải trí nhẹ nhàng cuối tuần để tháo gỡ khó khăn tinh thần.";
+                teacherTxt = "Văn bản gửi GVCN: Học sinh ghi nhận chỉ số áp lực cờ vàng. GVCN lưu ý giảm áp lực bài tập về nhà trong tuần, quan sát hành vi của trẻ tinh tế để hỗ trợ chia sẻ kịp thời.";
+
+            } else {
+                globalFlag = "Green";
+                flagText = "Cờ Xanh (Bình thường)";
+                flagClass = "bg-green-500 text-white";
+                desc = "🌱 Chỉ số cân bằng tốt! Bạn hoàn toàn khỏe mạnh về mặt tâm lý. Hãy chuyển qua Tab 2 để thư giãn với 'Thư viện số & Máy tập thở' điều hòa nhịp tim (Kênh 1) để luôn giữ tinh thần thoải mái nhất.";
+                flowBannerDesc = "🌿 GỢI Ý: Bạn đang ở vùng an toàn. Bạn có thể sử dụng các tài liệu tự chữa lành tại Kênh 1 bất cứ lúc nào.";
+                
+                parentTxt = "Trạng thái tâm sinh lý của học sinh ghi nhận bình thường, ổn định. Khuyến nghị gia đình giữ vững môi trường giáo dục hạnh phúc, khích lệ trẻ tự do khám phá ước mơ.";
+                teacherTxt = "Học sinh ghi nhận chỉ số bình thường. Giáo viên giữ nguyên các khuyến khích và thúc đẩy năng lực tự tin cho học sinh.";
+            }
+
+            // Cập nhật kết quả lên UI
+            const resultBox = document.getElementById('assessmentResult');
+            resultBox.classList.remove('hidden');
+            document.getElementById('scoreVal').innerText = totalScore;
+            
+            const badge = document.getElementById('flagBadge');
+            badge.innerText = flagText;
+            badge.className = "text-xs font-bold px-3 py-1 rounded-full " + flagClass;
+            
+            document.getElementById('analysisDesc').innerText = desc;
+
+            // Thay đổi nội dung thư ở Tab Alliance tương ứng
+            document.getElementById('parentLetter').innerText = parentTxt;
+            document.getElementById('teacherLetter').innerText = teacherTxt;
+
+            // Đổi màu sắc làm nổi bật cho Tab Action tương ứng
+            updateActionCards(globalFlag, flowBannerDesc);
+
+            fetch(WEB_APP_URL, {
+    method: "POST",
+    body: JSON.stringify({
+        type: "assessment",
+        score: totalScore,
+        flag: globalFlag,
+        q1: q1,
+        q2: q2,
+        q3: q3,
+        channel:
+            globalFlag === "Red"
+                ? "Kênh 3"
+                : globalFlag === "Yellow"
+                ? "Kênh 2"
+                : "Kênh 1"
+    })
+})
+.then(res => res.text())
+.then(data => console.log(data))
+.catch(err => console.error(err));alert("✓ Hệ thống đã tính điểm phân luồng thành công! Xin mời bạn chuyển sang Tab 2.");
+        }
+
+        // Định hình màu sắc cho Tab 2
+        function updateActionCards(flag, bannerText) {
+            const banner = document.getElementById('flowBanner');
+            const desc = document.getElementById('flowBannerDesc');
+            
+            // reset CSS
+            document.getElementById('card-self').className = "bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between transition-all";
+            document.getElementById('card-chat').className = "bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between transition-all";
+            document.getElementById('card-offline').className = "bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between transition-all";
+            
+            document.getElementById('badge-self').className = "text-xs font-semibold px-2 py-1 rounded bg-slate-100 text-slate-600 uppercase tracking-wider";
+            document.getElementById('badge-chat').className = "text-xs font-semibold px-2 py-1 rounded bg-slate-100 text-slate-600 uppercase tracking-wider";
+            document.getElementById('badge-offline').className = "text-xs font-semibold px-2 py-1 rounded bg-slate-100 text-slate-600 uppercase tracking-wider";
+
+            desc.innerText = bannerText;
+
+            if (flag === "Green") {
+                banner.className = "bg-green-50 border-l-4 border-green-500 p-4 rounded-r-xl";
+                document.getElementById('card-self').className = "bg-white p-5 rounded-2xl shadow-md border-2 border-green-500 flex flex-col justify-between transition-all scale-[1.02]";
+                document.getElementById('badge-self').className = "text-xs font-bold px-2 py-1 rounded bg-green-500 text-white uppercase tracking-wider";
+            } else if (flag === "Yellow") {
+                banner.className = "bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl";
+                document.getElementById('card-chat').className = "bg-white p-5 rounded-2xl shadow-md border-2 border-amber-500 flex flex-col justify-between transition-all scale-[1.02]";
+                document.getElementById('badge-chat').className = "text-xs font-bold px-2 py-1 rounded bg-amber-500 text-slate-900 uppercase tracking-wider";
+            } else if (flag === "Red") {
+                banner.className = "bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl";
+                document.getElementById('card-offline').className = "bg-white p-5 rounded-2xl shadow-md border-2 border-red-500 flex flex-col justify-between transition-all scale-[1.02]";
+                document.getElementById('badge-offline').className = "text-xs font-bold px-2 py-1 rounded bg-red-500 text-white uppercase tracking-wider";
+            }
+        }
+
+        // Tự lập trình Chatbot tương tác giả lập thông minh
+        const chatResponses = [
+            "Cảm ơn em đã chia sẻ. Thầy cô luôn tôn trọng sự riêng tư của em. Em có muốn kể chi tiết hơn không?",
+            "Áp lực điểm số học đường là điều không tránh khỏi ở độ tuổi này. Em hãy thử bài tập thở thư giãn ở kênh 1 nhé.",
+            "Tâm sự của em rất đáng trân trọng. Nếu có thể, hãy đặt một lịch hẹn bảo mật trực tiếp ở kênh bên cạnh để thầy cô tâm lý trao đổi cùng em nha.",
+            "Em không hề cô đơn đâu. Hệ thống số 3A ra đời chính là để nâng đỡ và bảo vệ em an toàn tối đa."
+        ];
+        let responseIndex = 0;
+
+        function sendMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+
+            // Add tin nhắn học sinh
+            const userDiv = document.createElement('div');
+            userDiv.className = "flex items-start justify-end gap-2";
+            userDiv.innerHTML = `<div class="bg-slate-200 text-slate-800 rounded-lg p-2 max-w-[80%] shadow-sm text-right font-medium">${message}</div>`;
+            chatMessages.appendChild(userDiv);
+            
+            input.value = "";
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Tạo hiệu ứng soạn tin nhắn của Bot
+            const typingDiv = document.createElement('div');
+            typingDiv.className = "flex items-start gap-2";
+            typingDiv.innerHTML = `<div class="bg-blue-100 text-blue-800 rounded-lg p-2 max-w-[80%] shadow-sm italic">Đang soạn tin nhắn...</div>`;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            setTimeout(() => {
+                chatMessages.removeChild(typingDiv);
+                
+                const botReply = document.createElement('div');
+                botReply.className = "flex items-start gap-2";
+                
+                // Chọn câu trả lời dựa theo nội dung tin nhắn hoặc thứ tự
+                let reply = chatResponses[responseIndex];
+                responseIndex = (responseIndex + 1) % chatResponses.length;
+
+                botReply.innerHTML = `<div class="bg-blue-600 text-white rounded-lg p-2 max-w-[80%] shadow-sm">${reply}</div>`;
+                chatMessages.appendChild(botReply);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1200);
+        }
+
+        // Tạo sự kiện đặt lịch xuất phiếu hẹn thông minh
+        function confirmBooking() {
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const alias = document.getElementById('bookingAlias').value.trim() || "Học sinh ẩn danh";
+
+            if (!date) {
+                alert("Mời em vui lòng chọn ngày hẹn hỗ trợ!");
+                return;
+            }
+
+            // Tạo phiếu hẹn
+            document.getElementById('ticketAlias').innerText = alias;
+            document.getElementById('ticketTime').innerText = `${time} - Ngày: ${date}`;
+
+            const ticket = document.getElementById('ticketResult');
+            ticket.classList.remove('hidden');
+            ticket.scrollIntoView({ behavior: 'smooth' });
+
+            fetch(WEB_APP_URL,{
+    method:"POST",
+    body:JSON.stringify({
+        type:"booking",
+        alias:alias,
+        date:date,
+        time:time
+    })
+});alert(`✓ Đã đồng bộ thành công vào lịch làm việc Google Calendar của chuyên gia tâm lý học đường!\nPhiếu hẹn điện tử ẩn danh đã được tạo.`);
+        }
+
+        // Sao chép văn bản thư hỗ trợ của Tab 3
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            if (text.includes("Mời làm trắc nghiệm")) {
+                alert("⚠️ Vui lòng làm bài trắc nghiệm nhanh ở Tab 1 trước để khởi tạo thư mẫu!");
+                return;
+            }
+
+            // Copy clipboard giải pháp iFrame tương thích
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            alert("✓ Đã sao chép nội dung thư hỗ trợ vào bộ nhớ nhớ tạm của bạn!");
+        }
+    </script>
+</body>
+</html>
